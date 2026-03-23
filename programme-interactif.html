@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0a">
+<title>Muscle & Sèche</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--surface:#131313;--surface2:#1c1c1c;--border:#1e1e1e;--accent:#e63946;--accent2:#ff6b6b;--gold:#d4a947;--green:#7dcea0;--cyan:#4ecdc4;--text:#e8e8e8;--muted:#999;--dim:#555;--safe-b:env(safe-area-inset-bottom,0px);--nav-h:64px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-y:scroll;-webkit-overflow-scrolling:touch}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 16px);-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;-webkit-appearance:none}
+input{font-family:inherit;-webkit-appearance:none;border-radius:0}
+.hidden{display:none!important}
+
+/* HEADER */
+.header{padding:max(env(safe-area-inset-top,16px),16px) 20px 14px;text-align:center;border-bottom:1px solid var(--border);position:relative}
+.header::before{content:'';position:absolute;top:-60%;left:-30%;width:160%;height:160%;background:radial-gradient(ellipse at 50% 0%,rgba(230,57,70,0.06) 0%,transparent 60%);pointer-events:none}
+.h-tag{font-family:'Barlow Condensed';font-weight:700;letter-spacing:5px;text-transform:uppercase;font-size:10px;color:var(--accent);margin-bottom:4px}
+.header h1{font-family:'Bebas Neue';font-size:28px;letter-spacing:3px;color:#fff}
+.header h1 span{color:var(--accent)}
+.h-date{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* WEEK NAV */
+.week-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.week-btn{background:none;border:1px solid var(--border);color:var(--muted);width:40px;height:40px;border-radius:10px;font-size:18px;display:flex;align-items:center;justify-content:center}
+.week-btn:active{background:var(--surface2)}
+.wk-num{font-size:20px;font-weight:700;color:#fff}
+.wk-phase{font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.week-dots{display:flex;gap:4px;margin-top:12px;justify-content:center;padding:0 10px;flex-wrap:wrap}
+.wdot{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;border:1px solid #1a1a1a;transition:all .2s}
+.wdot:active{transform:scale(0.9)}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,10,10,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;padding-bottom:var(--safe-b);z-index:100;height:calc(var(--nav-h) + var(--safe-b))}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;background:none;border:none;color:var(--dim);font-size:9px;letter-spacing:.5px;gap:2px;transition:color .2s;position:relative}
+.nav-btn.active{color:#fff}
+.nav-btn.active::before{content:'';position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--accent);border-radius:0 0 2px 2px}
+.nav-icn{font-size:20px}
+
+/* CONTENT */
+.content{max-width:100%;padding:16px 16px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px}
+
+/* PROGRESS */
+.prog-bg{height:8px;background:var(--surface2);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:4px;transition:width .5s}
+
+/* WEIGHT INPUT */
+.w-row{display:flex;gap:10px;margin-top:12px}
+.w-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;color:#fff;font-size:16px;outline:none}
+.w-input:focus{border-color:var(--accent)}
+.w-input::placeholder{color:var(--dim)}
+.w-add{background:var(--accent);border:none;border-radius:12px;padding:14px 22px;color:#fff;font-weight:700;font-size:16px}
+.w-add:active{opacity:.8}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+input[type=number]{-moz-appearance:textfield}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.s-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center}
+.s-val{font-size:22px;font-weight:800}
+.s-lbl{font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+/* GOALS */
+.g-row{display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:12px;margin-bottom:4px;cursor:pointer;transition:background .15s;min-height:52px}
+.g-row:active{background:rgba(255,255,255,0.03)}
+.g-row.done{background:rgba(230,57,70,0.06)}
+.g-chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0;transition:all .2s}
+.g-chk.done{background:var(--accent);border:none}
+.g-lbl{font-size:15px;color:var(--muted)}
+.g-row.done .g-lbl{color:#fff}
+
+/* DAY CARDS */
+.dc{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden;transition:all .3s}
+.dc.today{border-color:var(--accent);box-shadow:0 0 40px rgba(230,57,70,0.06)}
+.dc.rest{opacity:.45}
+.dc.alldone{border-color:var(--green)}
+.dc-head{display:flex;align-items:center;padding:18px 20px;gap:14px;min-height:72px}
+.dc-head:active{background:rgba(255,255,255,0.015)}
+.dc-icn{font-size:30px;flex-shrink:0}
+.dc-dlbl{font-family:'Barlow Condensed';font-weight:700;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--dim)}
+.dc.today .dc-dlbl{color:var(--accent)}
+.dc-nm{font-family:'Bebas Neue';font-size:26px;letter-spacing:2px;color:#fff;line-height:1.1}
+.dc-meta{font-size:11px;color:var(--dim);margin-top:2px}
+.dc-arrow{color:var(--dim);font-size:18px;transition:transform .25s;flex-shrink:0}
+.dc-arrow.open{transform:rotate(180deg)}
+.tday-badge{font-family:'Barlow Condensed';font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 12px;border-radius:6px;flex-shrink:0}
+
+/* RING */
+.rng{width:48px;height:48px;flex-shrink:0;position:relative}
+.rng svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rng-bg{fill:none;stroke:var(--surface2);stroke-width:3}
+.rng-f{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .5s}
+.rng-t{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Bebas Neue';font-size:14px;color:#fff;letter-spacing:1px}
+
+/* WARMUP */
+.wu-bar{padding:12px 20px;background:rgba(212,169,71,0.05);border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;min-height:48px}
+.wu-bar:active{background:rgba(212,169,71,0.08)}
+.wu-lbl{font-size:13px;color:var(--gold);font-weight:600;flex:1}
+.wu-detail{padding:12px 20px 16px;background:rgba(212,169,71,0.02);border-top:1px solid var(--border)}
+.wu-detail li{font-size:13px;color:var(--muted);padding:6px 0;list-style:none;line-height:1.5}
+.wu-detail li::before{content:'▸ ';color:var(--gold);font-weight:700}
+
+/* EXERCISES */
+.exs{padding:0 20px 20px;border-top:1px solid var(--border)}
+.ex{display:flex;align-items:center;gap:14px;padding:16px 0;min-height:56px;transition:opacity .2s}
+.ex+.ex{border-top:1px solid rgba(255,255,255,0.025)}
+.ex.done{opacity:.4}
+.ex-ck{width:32px;height:32px;border-radius:10px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex-shrink:0;transition:all .2s}
+.ex-ck.done{border:none}
+.ex.done .ex-n{text-decoration:line-through;text-decoration-color:var(--dim)}
+.ex-n{font-size:15px;font-weight:600;color:#fff;line-height:1.3}
+.ex-nt{font-size:11px;color:var(--dim);font-style:italic;margin-top:2px}
+.ex-s{font-family:'Bebas Neue';font-size:18px;letter-spacing:1px;flex-shrink:0;white-space:nowrap}
+.rest-c{padding:20px;text-align:center;font-size:14px;color:var(--dim)}
+
+/* MEALS */
+.mc{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.mc-head{display:flex;align-items:center;padding:16px 20px;gap:14px;min-height:64px}
+.mc-head:active{background:rgba(255,255,255,0.015)}
+.mc-time{font-family:'Bebas Neue';font-size:14px;letter-spacing:1px;background:var(--surface2);padding:5px 12px;border-radius:8px;color:var(--gold);flex-shrink:0}
+.mc-nm{font-size:15px;font-weight:600;color:#fff;flex:1}
+.mc-kcal{font-family:'Bebas Neue';font-size:18px;color:var(--accent);flex-shrink:0}
+.mc-detail{padding:0 20px 16px;border-top:1px solid var(--border)}
+.fd{display:flex;justify-content:space-between;padding:10px 0;font-size:14px;align-items:center}
+.fd+.fd{border-top:1px solid rgba(255,255,255,0.02)}
+.fd-n{color:#ccc;flex:1}
+.fd-q{color:var(--dim);font-size:12px;margin-left:8px;flex-shrink:0;min-width:60px;text-align:right}
+.fd-c{color:var(--muted);font-size:13px;font-weight:600;flex-shrink:0;min-width:55px;text-align:right}
+
+/* SUPPLEMENTS */
+.sp{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:44px}
+.sp+.sp{border-top:1px solid rgba(255,255,255,0.025)}
+.sp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sp-n{font-size:14px;color:#ccc;flex:1}
+.sp-d{font-size:12px;color:var(--dim);flex-shrink:0;max-width:45%;text-align:right}
+
+/* TIP CARD */
+.tip{background:var(--surface);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:16px 18px;margin-bottom:12px;font-size:13px;color:var(--muted);line-height:1.7}
+.tip strong{color:var(--gold)}
+.tip.red{border-left-color:var(--accent)}
+.tip.red strong{color:var(--accent)}
+
+/* SECTION TITLE */
+.stitle{font-family:'Bebas Neue';font-size:20px;letter-spacing:2px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.stitle span{font-size:18px}
+
+/* COACH RULE */
+.cr{font-size:14px;color:var(--muted);padding:8px 0;display:flex;gap:10px;line-height:1.6}
+.cr strong{color:#fff}
+
+/* ACHIEVEMENTS */
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ac{background:#0d0d0d;border:1px solid #1a1a1a;border-radius:14px;padding:18px;text-align:center;opacity:.3;transition:all .3s}
+.ac.u{background:var(--surface);border-color:var(--gold);opacity:1}
+.ac-i{font-size:30px;margin-bottom:4px}
+.ac:not(.u) .ac-i{filter:grayscale(1)}
+.ac-n{font-size:13px;font-weight:700;color:var(--dim)}
+.ac.u .ac-n{color:#fff}
+.ac-d{font-size:10px;color:#333;margin-top:2px}
+.ac.u .ac-d{color:var(--gold)}
+.rst-btn{width:100%;margin-top:24px;padding:16px;background:none;border:1px solid #222;border-radius:14px;color:var(--dim);font-size:12px;letter-spacing:1px}
+.rst-btn:active{border-color:var(--accent);color:var(--accent)}
+
+/* CHART */
+.ch-l{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
+.ch-svg{width:100%;height:110px}
+
+/* OVERLAY */
+.ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.88);z-index:999;display:flex;align-items:center;justify-content:center;padding:20px}
+.ov-pop{background:var(--surface);border:2px solid var(--gold);border-radius:20px;padding:40px 36px;text-align:center;max-width:300px;width:100%;animation:popIn .4s ease}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+
+<div id="overlay" class="ov hidden" onclick="closePopup()">
+  <div class="ov-pop">
+    <div style="font-size:56px;margin-bottom:10px" id="p-i"></div>
+    <div style="font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:8px">Trophée débloqué!</div>
+    <div style="font-size:22px;font-weight:700;color:#fff;margin-bottom:6px" id="p-n"></div>
+    <div style="font-size:14px;color:var(--muted)" id="p-d"></div>
+  </div>
+</div>
+
+<div class="header">
+  <div class="h-tag">12 semaines</div>
+  <h1>MUSCLE <span>&</span> SÈCHE</h1>
+  <div class="h-date" id="h-date"></div>
+  <div class="week-nav">
+    <button class="week-btn" onclick="cw(-1)">‹</button>
+    <div style="text-align:center;min-width:100px"><div class="wk-num" id="wk-n"></div><div class="wk-phase" id="wk-p"></div></div>
+    <button class="week-btn" onclick="cw(1)">›</button>
+  </div>
+  <div class="week-dots" id="wk-dots"></div>
+</div>
+
+<div class="content" id="content"></div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-t="dash" onclick="go('dash')"><span class="nav-icn">📊</span>Dashboard</button>
+  <button class="nav-btn" data-t="work" onclick="go('work')"><span class="nav-icn">🏋️</span>Séances</button>
+  <button class="nav-btn" data-t="food" onclick="go('food')"><span class="nav-icn">🍽️</span>Diète</button>
+  <button class="nav-btn" data-t="coach" onclick="go('coach')"><span class="nav-icn">📖</span>Coach</button>
+  <button class="nav-btn" data-t="ach" onclick="go('ach')"><span class="nav-icn">🏆</span>Trophées</button>
+</nav>
+
+<script>
+const PH=[
+  {n:"LANCEMENT",w:[1,2,3,4],c:"#e63946",cal:2265,p:173,f:71,g:238,liss:20},
+  {n:"DELOAD",w:[5],c:"#555",cal:2500,p:173,f:80,g:270,liss:15},
+  {n:"ACCÉLÉRATION",w:[6,7,8],c:"#d4a947",cal:2050,p:180,f:65,g:200,liss:30},
+  {n:"DELOAD",w:[9],c:"#555",cal:2500,p:173,f:80,g:270,liss:15},
+  {n:"FINITION",w:[10,11,12],c:"#7dcea0",cal:1900,p:185,f:60,g:170,liss:30},
+];
+const WO=[
+  {d:0,lb:"Dimanche",nm:"JAMBES",ic:"🦵",cl:"#e63946",wu:"lower",ex:[{n:"Leg Curl Allongé",s:"4×15"},{n:"Leg Extension",s:"4×15"},{n:"Presse à Cuisses",s:"3×8",nt:"Pieds milieu / légèrement bas"},{n:"Hip Thrust",s:"3×10"},{n:"Mollet Assis + Ext. Debout",s:"2×(8+8) 2×(15+15)",nt:"Superset"}]},
+  {d:1,lb:"Lundi",nm:"PEC — TRICEPS",ic:"💪",cl:"#ff6b6b",wu:"upper",ex:[{n:"DI Incliné Haltères 15°/30°",s:"3×8",nt:"Tester les 2 angles"},{n:"DD Décliné Haltères -8°",s:"2×8 + 2×12"},{n:"Dips",s:"3×12",nt:"Lester si trop facile"},{n:"Écarté Machine Assis",s:"3×15"},{n:"Ext. Triceps Poulie Corde",s:"3×10"},{n:"Ext. Triceps Poulie Haute",s:"3×10",nt:"1-2 crans au-dessus épaules"}]},
+  {d:2,lb:"Mardi",nm:"DOS — BICEPS",ic:"🔙",cl:"#d4a947",wu:"upper",ex:[{n:"Enroulement Lombaires",s:"3×12",nt:"Lester petit à petit"},{n:"Arr. Épaules Halt. Banc Penché",s:"3×15"},{n:"Tirage Horiz. Unilat. Neutre",s:"3×8",nt:"Machine"},{n:"Tirage Horiz. Poulie Semi-Large",s:"2×8 + 2×12"},{n:"Tirage Vertical Semi-Large",s:"3×12"},{n:"Pull Over Poulie Haute",s:"3×12"},{n:"Curl Pupitre Machine",s:"3×8"},{n:"Curl Marteau (assis)",s:"3×8"}]},
+  {d:3,lb:"Mercredi",nm:"BOXE",ic:"🥊",cl:"#4ecdc4",wu:"full",ex:[{n:"Échauffement",s:"10-15 min",nt:"Corde, shadow"},{n:"Technique / Pads",s:"20-30 min",nt:"Combos, esquives"},{n:"Sparring ou sac",s:"15-20 min",nt:"Rounds 3 min"},{n:"Abdos / gainage",s:"10 min"}]},
+  {d:4,lb:"Jeudi",nm:"ÉPAULES — ABDOS",ic:"🎯",cl:"#7dcea0",wu:"upper",ex:[{n:"Arr. Épaules Poulie Haute",s:"3×(8+15)",nt:"Dropset"},{n:"Élév. Frontale Poulie Cordes",s:"3×(8+15)",nt:"Dropset"},{n:"Élév. Latérale Poulie Mi-haut.",s:"3×(8+15)",nt:"Dropset"},{n:"Crunch Poulie Haute",s:"3×12"},{n:"Crunch Oblique Poulie 1 Bras",s:"3×12"},{n:"Woodchop Poulie",s:"3×12"},{n:"Relevé Genoux Chaise Rom.",s:"3×max",nt:"Enroulement bassin"}]},
+  {d:5,lb:"Vendredi",nm:"BOXE",ic:"🥊",cl:"#4ecdc4",wu:"full",ex:[{n:"Échauffement",s:"10-15 min",nt:"Corde, shadow"},{n:"Technique / Pads",s:"20-30 min"},{n:"Sparring ou sac",s:"15-20 min"},{n:"Abdos / gainage",s:"10 min"}]},
+  {d:6,lb:"Samedi",nm:"REPOS",ic:"🛌",cl:"#555",rest:1,ex:[]},
+];
+const WU={upper:["Rotations d'épaules (20 reps/sens)","Élastique — rotations ext. (15)","Élastique — pull-aparts (15)","Élastique — dislocations (10)","Cercles de bras progressifs","Paliers progressifs 1er exercice"],lower:["Rotation hanches (10/sens)","Squats poids du corps (15)","Fentes latérales (10/côté)","Ponté fessiers (15)","Extension genoux léger (10)","Paliers progressifs 1er exercice"],full:["Shadow boxing léger (3 min)","Rotations épaules + hanches","Montées de genoux (30s)","Corde à sauter (3-5 min)"]};
+const ML=[
+  {nm:"Déjeuner",t:"12h-15h",k:922,ic:"🍳",fd:[{n:"Œufs",q:"3 moyens",c:194},{n:"Patate douce",q:"200g",c:172},{n:"Huile d'olive",q:"10g",c:88},{n:"Avocat",q:"100g",c:160},{n:"Épinard",q:"100g",c:23},{n:"Escalope poulet",q:"250g",c:285}]},
+  {nm:"Dîner",t:"1h30-2h av. coucher",k:1126,ic:"🥩",fd:[{n:"Huile d'olive",q:"15g",c:133},{n:"Mandarines",q:"3 petites",c:111},{n:"Riz basmati",q:"150g",c:539},{n:"Brocoli",q:"200g",c:68},{n:"Steak haché 5%",q:"200g",c:275}]},
+  {nm:"Snack post-training",t:"1h après training",k:217,ic:"🍌",fd:[{n:"Banane",q:"1 moyenne",c:105},{n:"Whey Iso Shark",q:"30g",c:112}]},
+];
+const SP=[{n:"Oméga 3",d:"2 gél./jour (repas)",c:"#4ecdc4"},{n:"Collagène",d:"15g/jour",c:"#d4a947"},{n:"Magnésium",d:"2 gél./jour",c:"#7dcea0"},{n:"Taurine",d:"10g si fatigue",c:"#ff6b6b"},{n:"Multivitamines",d:"4 gél./jour",c:"#666",o:1},{n:"Vit. D3-K2",d:"10 gouttes/jour",c:"#666",o:1},{n:"Vit. C",d:"2 gél./jour",c:"#666",o:1}];
+const DG=[{id:"prot",lb:"Protéines atteintes",ic:"🥩"},{id:"water",lb:"2.5L+ d'eau",ic:"💧"},{id:"steps",lb:"8000+ pas",ic:"🚶"},{id:"sleep",lb:"7-8h sommeil",ic:"😴"},{id:"suppl",lb:"Suppléments pris",ic:"💊"},{id:"cann",lb:"Cannelle aux repas",ic:"🫙"}];
+const ACH=[
+  {id:"1w",n:"Premier pas",d:"1ère séance",ic:"🏋️",ck:s=>s.tw>=1},{id:"fw",n:"Semaine complète",d:"6 séances",ic:"📅",ck:s=>s.mw>=6},{id:"s3",n:"En feu",d:"3 jours consécutifs",ic:"🔥",ck:s=>s.ms>=3},{id:"s7",n:"Machine",d:"7 jours",ic:"⚡",ck:s=>s.ms>=7},{id:"s14",n:"Inarrêtable",d:"14 jours",ic:"🌟",ck:s=>s.ms>=14},
+  {id:"k1",n:"Premier kilo",d:"-1 kg",ic:"⬇️",ck:s=>s.wl>=1},{id:"k5",n:"-5 kg",d:"Perdre 5 kg",ic:"🎯",ck:s=>s.wl>=5},{id:"k10",n:"Transformation",d:"-10 kg",ic:"🏆",ck:s=>s.wl>=10},{id:"tgt",n:"Objectif",d:"≤80 kg",ic:"👑",ck:s=>s.lw<=80},
+  {id:"p2",n:"Phase 2",d:"Sem. 6",ic:"⚙️",ck:s=>s.cw>=6},{id:"p3",n:"Ligne droite",d:"Sem. 10",ic:"🏁",ck:s=>s.cw>=10},{id:"w10",n:"10 séances",d:"",ic:"💪",ck:s=>s.tw>=10},{id:"w30",n:"30 séances",d:"",ic:"🦾",ck:s=>s.tw>=30},{id:"w50",n:"50 séances",d:"",ic:"🔱",ck:s=>s.tw>=50},
+];
+
+const K="prog-v7";let D,tab="dash",oDI=-1,oMI=-1,oWU=-1;
+const td=()=>new Date().toISOString().slice(0,10);
+const dw=()=>new Date().getDay();
+const gp=w=>PH.find(p=>p.w.includes(w));
+function df(){return{wk:1,wt:[{d:td(),v:92}],ec:{},dg:{},a:[],wd:{}}}
+function ld(){try{const s=localStorage.getItem(K);D=s?JSON.parse(s):df();}catch(e){D=df();}if(!D.ec)D.ec={};if(!D.wd)D.wd={};}
+function sv(){try{localStorage.setItem(K,JSON.stringify(D));}catch(e){}}
+function gs(){
+  let tw=0;Object.values(D.wd).forEach(a=>{tw+=(a||[]).filter(Boolean).length;});
+  let mw=0;Object.values(D.wd).forEach(a=>{const c=(a||[]).filter(Boolean).length;if(c>mw)mw=c;});
+  let ms=0,cs=0;Object.keys(D.dg).sort().forEach(d=>{if((D.dg[d]||[]).length>=5){cs++;ms=Math.max(ms,cs);}else cs=0;});
+  const sw=D.wt[0]?.v||92,cu=D.wt[D.wt.length-1]?.v||92,lw=Math.min(...D.wt.map(w=>w.v));
+  return{tw,mw,ms,wl:sw-cu,cu,lw,sw,cw:D.wk};
+}
+function ca(){const s=gs();ACH.forEach(a=>{if(!D.a.includes(a.id)&&a.ck(s)){D.a.push(a.id);sp(a);}});}
+function sp(a){document.getElementById("p-i").textContent=a.ic;document.getElementById("p-n").textContent=a.n;document.getElementById("p-d").textContent=a.d;document.getElementById("overlay").classList.remove("hidden");}
+function closePopup(){document.getElementById("overlay").classList.add("hidden")}
+
+const ek=(w,e)=>td()+"-"+w+"-"+e;
+const ie=(w,e)=>!!D.ec[ek(w,e)];
+function te(w,e){const k=ek(w,e);D.ec[k]?delete D.ec[k]:D.ec[k]=1;const o=WO[w];const a=o.ex.every((_,i)=>ie(w,i));const wk="w"+D.wk;if(!D.wd[wk])D.wd[wk]=Array(7).fill(false);D.wd[wk][w]=a;ca();sv();R();}
+function ce(w){let c=0;WO[w].ex.forEach((_,i)=>{if(ie(w,i))c++});return c;}
+
+function cw(dir){D.wk=Math.max(1,Math.min(12,D.wk+dir));ca();sv();R();}
+function sw(w){D.wk=w;ca();sv();R();}
+function go(t){tab=t;document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.t===t));window.scrollTo(0,0);R();}
+function tg(id){const d=td();if(!D.dg[d])D.dg[d]=[];const i=D.dg[d].indexOf(id);if(i>=0)D.dg[d].splice(i,1);else D.dg[d].push(id);ca();sv();R();}
+function aw(){const inp=document.getElementById("wi");const v=parseFloat(inp.value);if(isNaN(v)||v<50||v>150)return;const d=td();D.wt=D.wt.filter(w=>w.d!==d);D.wt.push({d,v});D.wt.sort((a,b)=>a.d.localeCompare(b.d));inp.value="";ca();sv();R();}
+function od(i){oDI=oDI===i?-1:i;R();}
+function om(i){oMI=oMI===i?-1:i;R();}
+function ou(i){oWU=oWU===i?-1:i;R();}
+
+function ring(dn,tt,cl){const r=19,ci=2*Math.PI*r,pc=tt>0?dn/tt:0,of2=ci*(1-pc);return'<div class="rng"><svg viewBox="0 0 48 48"><circle class="rng-bg" cx="24" cy="24" r="'+r+'"/><circle class="rng-f" cx="24" cy="24" r="'+r+'" stroke="'+cl+'" stroke-dasharray="'+ci+'" stroke-dashoffset="'+of2+'"/></svg><div class="rng-t">'+dn+'/'+tt+'</div></div>';}
+
+function chart(){
+  if(D.wt.length<2)return'<div style="color:var(--dim);font-size:12px;padding:16px 0">2 pesées minimum pour le graphique</div>';
+  const ws=D.wt.slice(-20),mn=Math.min(...ws.map(w=>w.v))-1,mx=Math.max(...ws.map(w=>w.v))+1,W=100,H=44;
+  const pts=ws.map((w,i)=>[(ws.length===1?W/2:(i/(ws.length-1))*W),H-((w.v-mn)/(mx-mn))*H]);
+  const ln=pts.map(p=>p.join(",")).join(" "),ar="0,"+H+" "+ln+" "+W+","+H;
+  const tY=H-((80-mn)/(mx-mn))*H;
+  let s='<div style="margin-top:10px"><div class="ch-l"><span>'+mx.toFixed(1)+'</span><span style="color:var(--green)">78-80</span></div>';
+  s+='<svg viewBox="-2 -2 104 48" class="ch-svg"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e63946" stop-opacity="0.2"/><stop offset="100%" stop-color="#e63946" stop-opacity="0"/></linearGradient></defs>';
+  if(tY>0)s+='<line x1="0" y1="'+tY+'" x2="'+W+'" y2="'+tY+'" stroke="#7dcea0" stroke-width="0.3" stroke-dasharray="2,2"/>';
+  s+='<polygon points="'+ar+'" fill="url(#wg)"/><polyline points="'+ln+'" fill="none" stroke="#e63946" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  pts.forEach(([x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="1.5" fill="#e63946" stroke="#0a0a0a" stroke-width="0.5"/>'});
+  return s+'</svg><div class="ch-l"><span>'+ws[0].d.slice(5)+'</span><span>'+mn.toFixed(1)+'</span><span>'+ws[ws.length-1].d.slice(5)+'</span></div></div>';
+}
+
+function R(){
+  const s=gs(),ph=gp(D.wk),tgs=D.dg[td()]||[],wk="w"+D.wk,ww=D.wd[wk]||[],dn=ww.filter(Boolean).length;
+  const pp=Math.max(0,Math.min(100,((92-s.cu)/(92-78))*100));
+  const ds=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  document.getElementById("h-date").textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+  document.getElementById("wk-n").textContent="Semaine "+D.wk;
+  document.getElementById("wk-p").style.color=ph.c;
+  document.getElementById("wk-p").textContent=ph.n;
+  let dt="";for(let i=1;i<=12;i++){const p=gp(i),a=i===D.wk;dt+='<div class="wdot" style="background:'+(a?p.c:i<D.wk?"rgba(230,57,70,0.12)":"#1c1c1c")+';border-color:'+(a?p.c:"#1a1a1a")+';color:'+(a?"#fff":"#444")+'" onclick="sw('+i+')">'+i+'</div>';}
+  document.getElementById("wk-dots").innerHTML=dt;
+  if(oDI===-1){const t=WO.findIndex(w=>w.d===dw());if(t>=0)oDI=t;}
+
+  let h='';
+
+  if(tab==="dash"){
+    h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><span style="font-size:14px;font-weight:600;color:#fff">Poids</span><span style="font-size:24px;font-weight:800;color:var(--accent)">'+s.cu+' <span style="font-size:13px;color:var(--muted)">kg</span></span></div>';
+    h+='<div style="display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-bottom:5px"><span>92</span><span style="color:var(--green)">78-80</span></div>';
+    h+='<div class="prog-bg"><div class="prog-fill" style="width:'+pp+'%"></div></div>';
+    h+='<div style="font-size:11px;color:var(--muted);text-align:center;margin-top:5px">'+(s.wl>0?s.wl.toFixed(1)+' kg perdus':'—')+' · Reste '+Math.max(0,s.cu-79).toFixed(1)+' kg</div>';
+    h+=chart();
+    h+='<div class="w-row"><input type="number" step="0.1" placeholder="Poids ce matin" id="wi" class="w-input" onkeydown="if(event.key===\'Enter\')aw()"><button class="w-add" onclick="aw()">+</button></div></div>';
+    h+='<div class="stats-grid">';[{l:"Séances",v:s.tw,c:"var(--accent)"},{l:"Semaine",v:dn+"/6",c:"var(--gold)"},{l:"Trophées",v:D.a.length+"/"+ACH.length,c:"var(--green)"}].forEach(x=>{h+='<div class="s-card"><div class="s-val" style="color:'+x.c+'">'+x.v+'</div><div class="s-lbl">'+x.l+'</div></div>';});h+='</div>';
+    h+='<div class="card" style="border-color:'+ph.c+'22"><div style="font-size:10px;letter-spacing:3px;color:'+ph.c+';text-transform:uppercase;margin-bottom:8px">'+ph.n+'</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;text-align:center">';
+    [{l:"Kcal",v:ph.cal},{l:"Prot",v:ph.p+"g"},{l:"Lip",v:ph.f+"g"},{l:"Gluc",v:ph.g+"g"}].forEach(m=>{h+='<div><div style="font-size:18px;font-weight:700;color:#fff">'+m.v+'</div><div style="font-size:8px;color:var(--dim);letter-spacing:1px;text-transform:uppercase">'+m.l+'</div></div>';});h+='</div></div>';
+    h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font-size:14px;font-weight:600;color:#fff">Objectifs du jour</span><span style="font-size:13px;color:'+(tgs.length>=5?'var(--green)':'var(--dim)')+';font-weight:700">'+tgs.length+'/'+DG.length+'</span></div>';
+    DG.forEach(g=>{const d=tgs.includes(g.id);h+='<div class="g-row'+(d?' done':'')+'" onclick="tg(\''+g.id+'\')"><div class="g-chk'+(d?' done':'')+'">'+(d?'✓':'')+'</div><span style="font-size:18px;flex-shrink:0">'+g.ic+'</span><span class="g-lbl">'+g.lb+'</span></div>';});h+='</div>';
+  }
+
+  if(tab==="work"){
+    WO.forEach((w,wi)=>{
+      const it=w.d===dw(),exp=oDI===wi,d=ce(wi),t=w.ex.length,ad=!w.rest&&t>0&&d===t;
+      let c="dc";if(it)c+=" today";if(w.rest)c+=" rest";if(ad)c+=" alldone";
+      h+='<div class="'+c+'"><div class="dc-head" onclick="od('+wi+')">';
+      h+='<div class="dc-icn">'+w.ic+'</div><div style="flex:1"><div class="dc-dlbl">'+w.lb+'</div><div class="dc-nm"'+(ad?' style="color:var(--green)"':'')+'>'+w.nm+'</div>';
+      if(!w.rest)h+='<div class="dc-meta">'+t+' exos</div>';
+      h+='</div>';if(it)h+='<div class="tday-badge">Auj.</div>';
+      if(!w.rest)h+=ring(d,t,ad?'var(--green)':w.cl);
+      h+='<div class="dc-arrow'+(exp?' open':'')+'">▾</div></div>';
+      if(exp&&!w.rest){
+        if(w.wu){const wo=oWU===wi;h+='<div class="wu-bar" onclick="event.stopPropagation();ou('+wi+')"><span style="font-size:16px">🔥</span><span class="wu-lbl">Échauffement '+(w.wu==='upper'?'haut':w.wu==='lower'?'bas':'complet')+'</span><div class="dc-arrow'+(wo?' open':'')+'">▾</div></div>';if(wo){h+='<div class="wu-detail"><ul>';WU[w.wu].forEach(s=>{h+='<li>'+s+'</li>';});h+='</ul></div>';}}
+        h+='<div class="exs">';w.ex.forEach((e,ei)=>{const ck=ie(wi,ei);h+='<div class="ex'+(ck?' done':'')+'" onclick="te('+wi+','+ei+')"><div class="ex-ck'+(ck?' done':'')+'" style="'+(ck?'background:'+w.cl:'')+'">​'+(ck?'✓':'')+'</div><div style="flex:1;min-width:0"><div class="ex-n">'+e.n+'</div>'+(e.nt?'<div class="ex-nt">'+e.nt+'</div>':'')+'</div><div class="ex-s" style="color:'+w.cl+'">'+e.s+'</div></div>';});h+='</div>';}
+      if(exp&&w.rest)h+='<div class="rest-c">Repos complet ou marche légère 💪</div>';
+      h+='</div>';
+    });
+    h+='<div class="card"><div style="font-size:12px;font-weight:600;color:#fff;margin-bottom:4px">Cardio</div><div style="font-size:13px;color:var(--muted)">LISS : <span style="color:'+ph.c+';font-weight:600">'+ph.liss+' min</span> post-muscu · Boxe = cardio</div></div>';
+  }
+
+  if(tab==="food"){
+    h+='<div class="card" style="border-color:'+ph.c+'22"><div style="font-size:10px;letter-spacing:3px;color:'+ph.c+';text-transform:uppercase;margin-bottom:8px">'+ph.n+' — '+ph.cal+' kcal/j</div>';
+    h+='<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">';
+    const pp2=Math.round(ph.p*4/ph.cal*100),pf=Math.round(ph.f*9/ph.cal*100),pg=100-pp2-pf;
+    [{l:"Prot",v:ph.p+"g",p:pp2,c:"var(--accent2)"},{l:"Lip",v:ph.f+"g",p:pf,c:"var(--gold)"},{l:"Gluc",v:ph.g+"g",p:pg,c:"var(--green)"}].forEach(m=>{h+='<div style="text-align:center"><div style="font-size:22px;font-weight:800;color:#fff">'+m.v+'</div><div style="font-size:10px;color:var(--dim)">'+m.l+' '+m.p+'%</div><div style="height:4px;background:var(--surface2);border-radius:2px;margin-top:5px;overflow:hidden"><div style="height:100%;width:'+m.p+'%;background:'+m.c+';border-radius:2px"></div></div></div>';});
+    h+='</div></div>';
+    h+='<div class="tip"><strong>Jeûne intermittent :</strong> Pas de petit-déj. 1er repas entre 12h-15h. Café/thé sans sucre OK (1h30 après réveil).</div>';
+    ML.forEach((m,i)=>{const exp=oMI===i;h+='<div class="mc"><div class="mc-head" onclick="om('+i+')"><span style="font-size:22px">'+m.ic+'</span><div class="mc-time">'+m.t+'</div><div class="mc-nm">'+m.nm+'</div><div class="mc-kcal">'+m.k+'</div><div class="dc-arrow'+(exp?' open':'')+'">▾</div></div>';if(exp){h+='<div class="mc-detail">';m.fd.forEach(f=>{h+='<div class="fd"><span class="fd-n">'+f.n+'</span><span class="fd-q">'+f.q+'</span><span class="fd-c">'+f.c+'</span></div>';});h+='</div>';}h+='</div>';});
+    h+='<div class="card"><div class="stitle"><span>💊</span> Suppléments</div>';SP.forEach(s=>{h+='<div class="sp"><div class="sp-dot" style="background:'+s.c+'"></div><span class="sp-n">'+s.n+(s.o?' <span style="font-size:10px;color:var(--dim)">(opt.)</span>':'')+'</span><span class="sp-d">'+s.d+'</span></div>';});h+='</div>';
+    h+='<div class="card"><div class="stitle"><span>🍳</span> Règles cuisine</div>';
+    ["Cuisson : <strong>huile de coco</strong> — olive sur les plats","<strong>Sel de Guérande</strong> 1-2g/jour","<strong>Cannelle</strong> 1 c.c. déjeuner + dîner","Œufs : <strong>plein air / bio</strong>, graines de lin","Viande : boucherie qualité","Légumes : <strong>1.Frais 2.Surgelé</strong> 3.Conserve","Meal prep <strong>2-3 jours</strong> à l'avance","<strong>Pèse toujours</strong> tes aliments"].forEach(r=>{h+='<div class="cr"><span style="color:var(--gold);font-weight:700">▸</span><span>'+r+'</span></div>';});h+='</div>';
+    h+='<div class="tip red"><strong>Cheat meals :</strong> 0 le 1er mois. Ensuite 1 tous les 10 jours max.</div>';
+  }
+
+  if(tab==="coach"){
+    h+='<div class="card"><div class="stitle"><span>🔥</span> Échauffement</div><div style="font-size:14px;color:var(--muted);line-height:1.8"><strong style="color:var(--accent)">Primordial.</strong> Ne jamais le sauter — saute un exo plutôt que l\'échauffement.<br><br><strong style="color:#fff">Haut :</strong> rotations épaules, élastique (rot. ext., pull-aparts, dislocations), paliers progressifs.<br><strong style="color:#fff">Bas :</strong> rotations hanches, squats PDC, fentes lat., activation fessiers, paliers progressifs.</div></div>';
+    h+='<div class="card"><div class="stitle"><span>📈</span> Progression</div><div style="font-size:14px;color:var(--muted);line-height:1.8"><strong style="color:var(--gold)">Méthode 1 — Reps :</strong><br>3×8 → monter à 3×12 même poids → redéfinir en 3×8 plus lourd.<br>10 reps → 15 → redéfinir à 10.<br>Épaules 30 → 50 → 75 → 100 (rest-pause).<br><br><strong style="color:var(--gold)">Méthode 2 — Charges :</strong><br>Même format, +0.25 à +5 kg selon exo. OK de perdre 2-3 reps si tu montes.</div></div>';
+    h+='<div class="card"><div class="stitle"><span>🎯</span> Amplitude & Tempo</div><div style="font-size:14px;color:var(--muted);line-height:1.8"><strong style="color:#fff">Amplitude active :</strong> jamais perdre la tension. Pas de verrouillage articulaire 100%.<br><br><strong style="color:#fff">Tempo :</strong> 1-3s excentrique, explosif concentrique (0-2s).</div></div>';
+    h+='<div class="card"><div class="stitle"><span>⚡</span> Paliers progressifs</div><div style="font-size:14px;color:var(--muted);line-height:1.8">Avant chaque exo, monter par paliers :<br><span style="color:var(--accent2)">20r×20kg → 15r×24kg → 12r×28kg</span> → <strong style="color:#fff">3×8 à 30-32kg</strong><br><br>Refaire des paliers pour chaque nouveau mouvement.</div></div>';
+    h+='<div class="card"><div class="stitle"><span>💡</span> Tips</div>';
+    ["<strong>Technique avant poids</strong> — pas d'ego lifting","<strong>Ne jamais verrouiller</strong> les articulations à 100%","<strong>Note tes progressions</strong> à chaque séance","Si un exo pas dispo → en faire un autre, revenir après","<strong>Repos :</strong> reprendre son souffle, rester chaud","Les 2 premiers mois = apprendre les mouvements","Pas de squat ni DM (discopathie) — variantes efficaces"].forEach(r=>{h+='<div class="cr"><span style="color:var(--green);font-weight:700">▸</span><span>'+r+'</span></div>';});h+='</div>';
+    h+='<div class="tip"><strong>Objectifs 2 premiers mois :</strong> Éliminer toxines, réguler hormones, réduire inflammation, améliorer digestion & sommeil, créer de bonnes habitudes.</div>';
+    h+='<div class="card" style="text-align:center"><div style="font-size:10px;color:var(--dim);letter-spacing:2px;margin-bottom:8px">RESSOURCES</div><div style="font-size:13px;color:var(--muted);line-height:2">Diète : Achzod · Florian D\'Horizon · Le druide moderne<br>Training : Pierre Lesueur · Denis Galois</div></div>';
+  }
+
+  if(tab==="ach"){
+    h+='<div style="font-size:13px;color:var(--muted);margin-bottom:16px">'+D.a.length+' / '+ACH.length+' débloqués</div><div class="ag">';
+    ACH.forEach(a=>{const ok=D.a.includes(a.id);h+='<div class="ac'+(ok?' u':'')+'"><div class="ac-i">'+a.ic+'</div><div class="ac-n">'+a.n+'</div><div class="ac-d">'+a.d+'</div></div>';});
+    h+='</div><button class="rst-btn" onclick="if(confirm(\'Remettre à zéro ?\')){D=df();sv();R();}">Réinitialiser</button>';
+  }
+
+  document.getElementById("content").innerHTML=h;
+}
+
+ld();R();
+</script>
+</body>
+</html>
